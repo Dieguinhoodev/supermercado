@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshMart — Seu Supermercado Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">Fresh<span>Mart</span></a>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="🔍 Buscar produtos..."
+          oninput="searchProducts()"
+          autocomplete="off"
+        />
+        <button onclick="searchProducts()" class="search-btn">Buscar</button>
+      </div>
+
+      <div class="header-info">
+        <span class="header-badge">🚚 Frete Grátis acima de R$200</span>
+        <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <!-- NAV SECUNDÁRIA -->
+    <nav class="subnav" id="subnav">
+      <div class="container subnav-inner">
+        <a href="#banner">Ofertas</a>
+        <a href="#departamentos">Departamentos</a>
+        <a href="#oferta-grid">Produtos</a>
+        <a href="#footer">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- BANNER DE OFERTAS -->
+  <section class="banner" id="banner">
+    <div class="banner-slide active" id="slide-0">
+      <div class="banner-content">
+        <span class="banner-tag">⚡ Oferta Relâmpago</span>
+        <h1>Até <em>50% OFF</em><br/>em Hortifrúti</h1>
+        <p>Frutas e verduras frescas todo dia. Qualidade garantida!</p>
+        <a href="#oferta-grid" class="btn-primary">Ver Ofertas</a>
+      </div>
+      <div class="banner-visual">🥬🍅🍎</div>
+    </div>
+    <div class="banner-slide" id="slide-1">
+      <div class="banner-content">
+        <span class="banner-tag">🔥 Super Promoção</span>
+        <h1>Padaria &amp; <em>Frios</em><br/>com desconto</h1>
+        <p>Pão fresquinho e os melhores frios da região.</p>
+        <a href="#oferta-grid" class="btn-primary">Ver Ofertas</a>
+      </div>
+      <div class="banner-visual">🥖🧀🥚</div>
+    </div>
+    <div class="banner-dots">
+      <button class="dot active" onclick="goSlide(0)"></button>
+      <button class="dot" onclick="goSlide(1)"></button>
+    </div>
+  </section>
+
+  <!-- DEPARTAMENTOS -->
+  <section class="departamentos" id="departamentos">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nossos Departamentos</h2>
+        <p>Tudo que você precisa em um só lugar</p>
+      </div>
+      <div class="dep-grid">
+        <div class="dep-card">
+          <span class="dep-icon">🥦</span>
+          <h3>Hortifrúti</h3>
+          <p>Frutas, verduras e legumes frescos</p>
+        </div>
+        <div class="dep-card">
+          <span class="dep-icon">🥩</span>
+          <h3>Açougue</h3>
+          <p>Carnes selecionadas e embutidos</p>
+        </div>
+        <div class="dep-card">
+          <span class="dep-icon">🥛</span>
+          <h3>Laticínios</h3>
+          <p>Leites, queijos, iogurtes e mais</p>
+        </div>
+        <div class="dep-card">
+          <span class="dep-icon">🧴</span>
+          <h3>Higiene &amp; Limpeza</h3>
+          <p>Produtos de limpeza e cuidado pessoal</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS EM OFERTA -->
+  <section class="ofertas" id="oferta-grid">
+    <div class="container">
+      <div class="section-header">
+        <h2>Produtos em Oferta</h2>
+        <p id="search-status">Mostrando todas as ofertas da semana</p>
+      </div>
+
+      <div class="oferta-grid" id="ofertaGrid">
+
+        <div class="prod-card" data-nome="Maçã Fuji (1kg)">
+          <div class="prod-img green-bg">
+            <span class="prod-emoji">🍎</span>
+            <div class="desc-badge">-30%</div>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-nome">Maçã Fuji (1kg)</h3>
+            <p class="prod-dept">Hortifrúti</p>
+            <div class="price-row">
+              <span class="preco-old">R$ 8,99</span>
+              <span class="preco">R$ 6,29</span>
+            </div>
+            <button class="btn-add">🛒 Adicionar</button>
+          </div>
+        </div>
+
+        <div class="prod-card" data-nome="Peito de Frango (500g)">
+          <div class="prod-img orange-bg">
+            <span class="prod-emoji">🍗</span>
+            <div class="desc-badge">-25%</div>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-nome">Peito de Frango (500g)</h3>
+            <p class="prod-dept">Açougue</p>
+            <div class="price-row">
+              <span class="preco-old">R$ 19,90</span>
+              <span class="preco">R$ 14,92</span>
+            </div>
+            <button class="btn-add">🛒 Adicionar</button>
+          </div>
+        </div>
+
+        <div class="prod-card" data-nome="Leite Integral (1L)">
+          <div class="prod-img green-bg">
+            <span class="prod-emoji">🥛</span>
+            <div class="desc-badge">-15%</div>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-nome">Leite Integral (1L)</h3>
+            <p class="prod-dept">Laticínios</p>
+            <div class="price-row">
+              <span class="preco-old">R$ 5,49</span>
+              <span class="preco">R$ 4,66</span>
+            </div>
+            <button class="btn-add">🛒 Adicionar</button>
+          </div>
+        </div>
+
+        <div class="prod-card" data-nome="Detergente Neutro (500ml)">
+          <div class="prod-img orange-bg">
+            <span class="prod-emoji">🧴</span>
+            <div class="desc-badge">-40%</div>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-nome">Detergente Neutro (500ml)</h3>
+            <p class="prod-dept">Limpeza</p>
+            <div class="price-row">
+              <span class="preco-old">R$ 4,20</span>
+              <span class="preco">R$ 2,52</span>
+            </div>
+            <button class="btn-add">🛒 Adicionar</button>
+          </div>
+        </div>
+
+        <div class="prod-card" data-nome="Banana Nanica (kg)">
+          <div class="prod-img green-bg">
+            <span class="prod-emoji">🍌</span>
+            <div class="desc-badge">-20%</div>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-nome">Banana Nanica (kg)</h3>
+            <p class="prod-dept">Hortifrúti</p>
+            <div class="price-row">
+              <span class="preco-old">R$ 6,50</span>
+              <span class="preco">R$ 5,20</span>
+            </div>
+            <button class="btn-add">🛒 Adicionar</button>
+          </div>
+        </div>
+
+        <div class="prod-card" data-nome="Queijo Mussarela (200g)">
+          <div class="prod-img orange-bg">
+            <span class="prod-emoji">🧀</span>
+            <div class="desc-badge">-35%</div>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-nome">Queijo Mussarela (200g)</h3>
+            <p class="prod-dept">Laticínios</p>
+            <div class="price-row">
+              <span class="preco-old">R$ 12,90</span>
+              <span class="preco">R$ 8,38</span>
+            </div>
+            <button class="btn-add">🛒 Adicionar</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="no-results" id="noResults" style="display:none">
+        <span>🔍</span>
+        <p>Nenhum produto encontrado para "<span id="searchTerm"></span>".</p>
+        <button class="btn-primary" onclick="clearSearch()">Limpar busca</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">Fresh<span>Mart</span></a>
+        <p>Qualidade e economia para sua família.</p>
+        <p class="footer-horario">⏰ Seg–Sáb: 7h às 22h | Dom: 8h às 20h</p>
+      </div>
+      <div class="footer-links">
+        <h4>Departamentos</h4>
+        <a href="#">Hortifrúti</a>
+        <a href="#">Açougue</a>
+        <a href="#">Laticínios</a>
+        <a href="#">Higiene & Limpeza</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contato</h4>
+        <p>📧 atendimento@freshmart.com.br</p>
+        <p>📞 (11) 3000-0003</p>
+        <p>📍 Campinas, SP</p>
+        <p>🚚 Entrega em até 2h</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FreshMart Supermercados. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
